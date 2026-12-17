@@ -1,0 +1,7 @@
+streamlit==1.55.0
+pandas==2.3.3
+numpy==2.4.3
+plotly==7.1.0
+
+# 云端账号体系与持久化（Neon Postgres），本地文件模式不需要它
+psycopg[binary]>=3.2,<3.3

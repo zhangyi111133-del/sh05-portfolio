@@ -1,0 +1,10 @@
+# 第一行改成你自己的域名（不要带 https:// 和结尾斜杠）
+# 例：app.zhangyi.com
+app.example.com
+
+encode zstd gzip
+
+# Streamlit 的 WebSocket（/_stcore/stream）由 Caddy 自动透传，不需要额外配置
+reverse_proxy app:7860 {
+	header_up X-Forwarded-Proto {scheme}
+}

@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+tests/
+*.log
+.streamlit/secrets.toml
+
+# runtime caches: rebuilt on the server, and they bloat the image upload
+kline_cache/*.pkl
+fin_cache/*
+logs/*
+advice_history/*
+portfolio_configs/_trades/*
+portfolio_configs/_versions/*
+
+# keep the folder markers and the shipped portfolios
+!kline_cache/.gitkeep
+!fin_cache/.gitkeep
+!logs/.gitkeep
+!portfolio_configs/**/*.json
+
+# 部署用配置文件不进镜像，secrets 更不能
+.env
+.env.example
+.git/

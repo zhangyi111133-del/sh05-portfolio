@@ -1,0 +1,51 @@
+# SH-05 自建部署：Streamlit 容器 + Caddy 反向代理（自动 HTTPS）
+# 用法：把本目录（C:\毕业设计_deploy）整份传到服务器，复制 .env.example 为 .env 填好，
+#      改好 Caddyfile 第一行的域名，然后 docker compose up -d --build
+services:
+  app:
+    build: .
+    image: sh05-portfolio:latest
+    container_name: sh05-app
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Asia/Shanghai
+      STREAMLIT_SERVER_HEADLESS: "true"
+      STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
+    expose:
+      - "7860"
+    volumes:
+      # 只挂运行期产物，配置与示例组合仍用镜像里的那一份
+      - ./logs:/app/logs
+      - ./kline_cache:/app/kline_cache
+      - ./fin_cache:/app/fin_cache
+      - ./dividend_cache:/app/dividend_cache
+      - ./advice_history:/app/advice_history
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:7860/_stcore/health',timeout=5).read().strip()==b'ok' else 1)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+  caddy:
+    image: caddy:2
+    container_name: sh05-caddy
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

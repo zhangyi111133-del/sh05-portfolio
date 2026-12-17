@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# secrets must never be committed
+.streamlit/secrets.toml
+
+# runtime logs and caches
+*.log
+logs/
+kline_cache/
+fin_cache/
+dividend_cache/
+advice_history/
+
+# portfolio version history churn (configs themselves are tracked)
+portfolio_configs/_versions/*
+!portfolio_configs/_versions/.gitkeep
+split_watch/
+
+# deployment secrets (server only)
+.env
